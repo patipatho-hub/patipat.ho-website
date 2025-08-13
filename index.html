@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <title>นาย ปฏิพัฒน์ หอทอง</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Itim&display=swap" rel="stylesheet">
+    <style>
+body {
+            background-color: #68da97;
+            font-family: Itim, sans-serif;
+        }
+        h2{
+            font-size: 52px;
+            color: antiquewhite;
+            text-align: center;
+        }
+        h1 {
+            color: #921d1d;
+            text-align: center;
+        }
+
+        p {
+            font-size: 20px;
+            color: #3275c2;
+            text-align: center;
+        }
+
+        img {
+            width: 200px;
+            height: 200px;
+            border: 30px solid #63e4d9;
+            border-radius: 5%;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            display: block;
+            margin: 20px auto;
+        }
+
+        table {
+            width: 80%;
+            border-collapse: collapse;
+            margin: 20px auto;
+            background-color: #cedddd;
+        }
+        th, td {
+            border: 1px solid #3271e6;
+            padding: 12px;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #a7d1d3;
+        }
+    </style>
+</head>
+<body>
+    <h2>ยินดีต้อนรับสู่</h2>
+    <h1>หน้าแนะนำตัวของผม</h1>
+    <img src="studentphoto.jpg" alt="student_proflie.jpg" width="200">
+    <p>สวัสดีครับ!นี่คือหน้าเว็บแนะนำตัวของผม</p>
+    <table border="1">
+        <thead>
+            <tr>
+                <th colspan="2">ข้อมูลส่วนตัว</th>
+            </tr>
+        </thead>
+        <tbody>
+ 			<tr>
+                <td>รหัสประจำตัว</td>
+                <td>683380424-5</td>
+            </tr>
+            <tr>
+                <td>ชื่อ</td>
+                <td>ปฏิพัฒน์ หอทอง</td>
+            </tr>
+            <tr>
+                <td>อีเมล</td>
+                <td>patipat.ho@kkumail.com</td>
+            </tr>
+            <tr>
+                <td>ความสนใจ</td>
+                <td>เล่นเกม เล่นกีฬาเช่นยูโด</td>
+            </tr>
+        </tbody>
+    </table>
+     <div class="rbox">
+        <button onclick="start_random()">กดเพื่อสุ่มตัวเลข 6 หลัก</button>
+        <div id="num">------</div>
+    </div>
+    <script>
+        let n = 0;
+        let numElem = document.getElementById("num");
+        function start_random(){
+            if(n>0) return;
+            n = 50;
+            next_number();
+        }
+        function next_number(){
+            var r =  Math.round(Math.random()*999999)+"";
+            numElem.innerText = r.padStart(6,'0');
+            n--;
+            if(n>0){
+               setTimeout(next_number,20-n); 
+            }
+        }
+    </script>
+</body>
+</html>
